@@ -5,7 +5,7 @@ Fetch concepts from an Open Concept Lab (OCL) collection and export them as Open
 ## What it does
 
 - Pulls all concepts from `https://app.openconceptlab.org/#/orgs/intuvance/collections/EXPS/` (or any configured org/collection)
-- Splits them into 5 CSV files by data class: `misc.csv`, `finding.csv`, `diagnosis.csv`, `test.csv`, `question.csv`
+- Splits them into CSV files by data class (one file per distinct concept class found)
 - Headers match the OpenMRS Initializer format:
 
 ```
@@ -33,6 +33,8 @@ Uuid,Void/Retire,Fully specified name:en,Fully specified name:fr,Fully specified
 ```bash
 cp .env.example .env
 # Edit .env and set AUTH_TOKEN
+python3 -m venv .venv
+source .venv/bin/activate
 pip install requests
 python3 fetch_concepts.py
 ```
@@ -68,10 +70,4 @@ services:
 
 ## Output files
 
-| File            | Data class                     |
-| --------------- | ------------------------------ |
-| `misc.csv`      | Misc (and any unknown classes) |
-| `finding.csv`   | Finding                        |
-| `diagnosis.csv` | Diagnosis                      |
-| `test.csv`      | Test                           |
-| `question.csv`  | Question                       |
+A CSV file is generated for each distinct concept class found in the collection, named after the class (e.g. `diagnosis.csv`, `finding.csv`, `misc.csv`, etc). Concept classes with no matching name fall back to `unknown.csv`.
