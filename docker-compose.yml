@@ -1,0 +1,23 @@
+services:
+  fetch-concepts:
+    image: intuvance/openmrs-concepts-loader
+    build: .
+    container_name: openmrs-concepts-loader
+    environment:
+      - AUTH_TOKEN=${AUTH_TOKEN}
+      - OCL_API_BASE=${OCL_API_BASE:-https://api.openconceptlab.org}
+      - OCL_ORG=${OCL_ORG:-intuvance}
+      - OCL_COLLECTION=${OCL_COLLECTION:-EXPS}
+    volumes:
+      - openmrs-concepts:/app/output
+    networks:
+      - openmrs-network
+    restart: on-failure
+
+networks:
+  openmrs-network:
+    external: true
+
+volumes:
+  openmrs-concepts:
+    name: openmrs-concepts
